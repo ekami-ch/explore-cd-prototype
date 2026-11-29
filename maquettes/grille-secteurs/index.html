@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grille des secteurs – comparaison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1E3F;--gold:#E8B53A;--cream:#F8F6F1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#DCE1E9;color:var(--navy);display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:12px 20px;background:var(--navy);color:#fff}
+.bar h1{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.bar h1 small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.65)}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.grp button,.grp a{font:inherit;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none}
+.grp button.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.stage{flex:1;overflow:hidden;position:relative}
+.frame{position:absolute;top:16px;left:50%;transform-origin:top center;background:var(--cream);box-shadow:0 20px 60px rgba(11,30,63,.25);border-radius:14px;overflow:hidden}
+.frame iframe{display:block;border:0;width:100%;height:100%}
+.size{position:absolute;bottom:8px;right:14px;font-size:12px;color:#5B6576}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Grille des secteurs : variantes A, B, D, E<small>Explore DRC · prototype de travail, ne constitue pas le site officiel</small></h1>
+  <div class="grp" id="vars"><a href="#A">A</a><a href="#B">B</a><a href="#D">D</a><a href="#E">E</a></div>
+  <div class="grp" id="dev">
+    <button data-w="1440" class="on">Ordinateur</button>
+    <button data-w="768">Tablette</button>
+    <button data-w="390">Téléphone</button>
+  </div>
+</div>
+<div class="stage" id="stage"><div class="frame" id="frame"><iframe id="ifr" src="variantes.html" title="Variantes"></iframe></div><span class="size" id="size"></span></div>
+<script>
+let w=1440;
+const frame=document.getElementById('frame'), stage=document.getElementById('stage'), ifr=document.getElementById('ifr');
+function ajuster(){
+  const aw=stage.clientWidth-32, ah=stage.clientHeight-32;
+  const s=Math.min(1,aw/w);
+  frame.style.width=w+'px'; frame.style.height=(ah/s)+'px';
+  frame.style.transform=`translateX(-50%) scale(${s})`;
+  document.getElementById('size').textContent=`${w} px de large · affiché à ${Math.round(s*100)} %`;
+}
+document.querySelectorAll('#dev button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#dev button').forEach(x=>x.classList.toggle('on',x===b));
+  w=+b.dataset.w; ajuster();
+});
+document.querySelectorAll('#vars a').forEach(a=>a.onclick=e=>{
+  e.preventDefault(); const el=ifr.contentDocument && ifr.contentDocument.querySelector(a.getAttribute('href'));
+  if(el) el.scrollIntoView({behavior:'smooth'});
+});
+addEventListener('resize',ajuster); ajuster();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grille des secteurs – variantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1E3F;--navy-deep:#071430;--gold:#E8B53A;--gold-2:#C9962A;--cream:#F8F6F1;--line:#E3E6EC;--muted:#5B6576;--shadow:0 10px 30px rgba(11,30,63,.08);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1254px;margin:0 auto;padding:0 22px}
+.variant{padding:72px 0 88px;border-bottom:1px solid var(--line)}
+.label{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:28px}
+.label b{font-size:13px;letter-spacing:.12em;color:#fff;background:var(--navy);border-radius:999px;padding:6px 14px}
+.label span{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.label em{font-style:normal;color:var(--muted);font-size:15px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:'';width:28px;height:2px;background:currentColor}
+.eyebrow.dark{color:var(--gold-2)}
+h2{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy-deep);font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(232,181,58,.3)}
+.go{position:absolute;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);color:#fff;transition:background .3s,color .3s,transform .3s,opacity .3s}
+.tile{position:relative;border-radius:22px;overflow:hidden;color:#fff;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-decoration:none}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.tile::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,20,48,.05) 0%,rgba(7,20,48,.3) 45%,rgba(7,20,48,.9) 100%);transition:opacity .5s}
+.tile:hover img{transform:scale(1.06)}
+.tile:hover .go{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);transform:rotate(-45deg)}
+.tname{display:block;font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.02em;max-width:calc(100% - 56px)}
+.tdesc{display:block;font-size:14px;line-height:1.45;color:rgba(255,255,255,.82);margin-top:6px;max-width:calc(100% - 56px)}
+.intro-card{border-radius:22px;color:rgba(255,255,255,.82);background:radial-gradient(120% 120% at 100% 0%,#1d3b78 0%,var(--navy) 50%,var(--navy-deep) 100%);position:relative;overflow:hidden}
+.intro-card::before{content:'';position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(232,181,58,.35);box-shadow:0 0 0 50px rgba(232,181,58,.05),0 0 0 100px rgba(232,181,58,.03);pointer-events:none}
+.intro-card > *{position:relative}
+.intro-card h2{color:#fff}
+.cta{margin-top:18px;border-radius:22px;padding:30px 44px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:40px}
+.cta strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.cta p{color:var(--muted);font-size:15px;margin-top:4px}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:30px}
+.head h2{font-size:46px;margin-top:14px}
+.head p{max-width:420px;color:var(--muted);font-size:16px;line-height:1.55}
+
+/* A : bandeau + 3×3 */
+.A-intro{display:flex;align-items:center;justify-content:space-between;gap:56px;padding:44px 52px;margin-bottom:18px}
+.A-intro h2{font-size:44px;max-width:520px;margin-top:14px}
+.A-intro .side{display:flex;flex-direction:column;gap:20px;align-items:flex-start;max-width:440px}
+.A-intro p{font-size:17px;line-height:1.55}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:270px;gap:18px}
+
+/* B : colonne haute + 3×3 */
+.B{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;grid-template-rows:repeat(3,230px);gap:18px}
+.B-intro{grid-row:1/4;padding:44px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.B-intro h2{font-size:40px}
+.B-intro p{font-size:16px;line-height:1.55}
+.B-intro .btn{align-self:flex-start;margin-top:6px}
+
+/* D : accordéon */
+.D{display:flex;gap:10px;height:480px}
+.D .tile{flex:1 1 0;min-width:0;padding:0;transition:flex .7s var(--ease)}
+/* Deux voiles : sombre et uniforme sur les bandes fermées (lisibilité du nom vertical),
+   clair et limité au bas de l'image sur la bande ouverte. */
+.D .tile::before{background:linear-gradient(180deg,rgba(7,20,48,.25) 0%,rgba(7,20,48,.45) 50%,rgba(7,20,48,.85) 100%)}
+.D .tile::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,20,48,0) 45%,rgba(7,20,48,.25) 65%,rgba(7,20,48,.72) 100%);opacity:0;transition:opacity .6s}
+.D .num{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em;transition:opacity .3s}
+.D .vname{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 8px rgba(7,20,48,.5);transition:opacity .35s .35s}
+.D .open{position:absolute;left:30px;right:84px;bottom:30px;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s;pointer-events:none}
+.D .open .tname{font-size:28px;max-width:none;text-shadow:0 1px 10px rgba(7,20,48,.45)}
+.D .open .tdesc{font-size:15px;max-width:380px;text-shadow:0 1px 8px rgba(7,20,48,.45)}
+.D .go{right:26px;bottom:28px;opacity:0}
+.D .tile.on{flex:6 1 0}
+.D .tile.on::before{opacity:0}
+.D .tile.on::after{opacity:1}
+.D .tile.on .vname{opacity:0;transition:opacity .15s}
+.D .tile.on .num{opacity:0}
+.D .tile.on .open{opacity:1;transform:none;transition:opacity .45s .4s,transform .55s .4s var(--ease)}
+.D .tile.on .go{opacity:1;transition:opacity .4s .5s,background .3s,color .3s,transform .3s}
+
+/* E : liste + grande image */
+.E{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:stretch}
+.E-left h2{font-size:44px;margin:14px 0}
+.E-left > p{color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:22px;max-width:480px}
+.E-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.E-list a{display:flex;align-items:center;gap:18px;padding:13px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s,padding .25s,box-shadow .25s,border-radius .25s}
+.E-list .n{font-size:13px;font-weight:800;color:var(--gold-2);width:26px;flex:none}
+.E-list .thumb{display:none}
+.E-list .txt{flex:1;min-width:0}
+.E-list .t{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.E-list .d{display:none;font-size:13px;color:var(--muted);margin-top:2px}
+.E-list .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:.25s}
+.E-list a.on{background:#fff;border-radius:14px;box-shadow:var(--shadow);border-bottom-color:transparent;padding-left:16px}
+.E-list a.on .ar{background:var(--gold);border-color:var(--gold)}
+.E-img{position:relative;border-radius:22px;overflow:hidden;min-height:560px}
+.E-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.E-img img.on{opacity:1}
+.E-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,48,0) 50%,rgba(7,20,48,.8))}
+.E-cap{position:absolute;left:32px;right:32px;bottom:30px;color:#fff;z-index:1}
+.E-cap b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.E-cap span{color:rgba(255,255,255,.85)}
+
+.credits{padding:40px 0 56px;font-size:12px;line-height:1.7;color:var(--muted)}
+.credits b{color:var(--navy)}
+.credits a{color:inherit}
+/* Tablette */
+@media (max-width:1000px){
+  .variant{padding:56px 0 64px}
+  .head{flex-direction:column;align-items:flex-start;gap:14px}
+  .head h2{font-size:38px}
+  .head p{max-width:none}
+  .cta{flex-direction:column;align-items:flex-start;gap:20px;padding:28px 32px}
+  .A-intro{flex-direction:column;align-items:flex-start;gap:20px;padding:40px}
+  .A-intro h2{font-size:38px}
+  .A-intro .side{max-width:none}
+  .grid3{grid-template-columns:1fr 1fr;grid-auto-rows:230px}
+  .grid3 .tile:last-child{grid-column:span 2}
+  .B{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+  .B .tile{height:230px}
+  .B-intro{grid-column:span 2;grid-row:auto;padding:40px}
+  .B-intro h2{font-size:38px}
+  .B .tile:last-child{grid-column:span 2}
+  /* Accordéon vertical : bandes horizontales, noms à l'horizontale. */
+  .D{flex-direction:column;height:auto;gap:10px}
+  .D .tile{flex:none;height:76px;transition:height .6s var(--ease)}
+  .D .tile.on{flex:none;height:300px}
+  .D .tile::before{background:linear-gradient(90deg,rgba(7,20,48,.85) 0%,rgba(7,20,48,.55) 50%,rgba(7,20,48,.2) 100%)}
+  .D .num{top:auto;bottom:0;left:24px;right:auto;line-height:76px;text-align:left}
+  .D .vname{writing-mode:horizontal-tb;transform:none;left:64px;right:24px;bottom:0;line-height:76px;font-size:18px;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s .3s}
+  .D .open{left:24px;right:84px;bottom:24px}
+  .D .open .tname{font-size:24px}
+  .E{grid-template-columns:1fr}
+  .E-img{display:none}
+  .E-left h2{font-size:38px}
+  .E-list a{padding:12px 6px}
+  .E-list .thumb{display:block;flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}
+  .E-list .d{display:block}
+  .E-list a.on{background:none;box-shadow:none;border-radius:0;padding-left:6px;border-bottom-color:var(--line)}
+  .E-list a.on .ar{background:none;border-color:var(--line)}
+}
+/* Téléphone */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .variant{padding:44px 0 52px}
+  .label span{font-size:19px}
+  .label em{font-size:14px}
+  .head h2,.A-intro h2,.B-intro h2,.E-left h2{font-size:30px}
+  .btn{white-space:normal}
+  .A-intro,.B-intro{padding:32px 26px}
+  .grid3,.B{grid-template-columns:1fr;grid-auto-rows:210px}
+  .B{grid-auto-rows:auto}
+  .B .tile{height:210px}
+  .grid3 .tile:last-child,.B .tile:last-child,.B-intro{grid-column:auto}
+  .D .tile{height:68px}
+  .D .tile.on{height:260px}
+  .D .num{line-height:68px;left:20px}
+  .D .vname{line-height:68px;left:56px;font-size:16px}
+  .D .open{left:20px;right:76px;bottom:20px}
+  .D .open .tname{font-size:22px}
+  .D .go{right:18px;bottom:20px}
+  .E-list .n{display:none}
+  .E-list .thumb{width:56px;height:56px}
+  .E-list .t{font-size:16px}
+  .cta{padding:24px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const S=[
+ ['Mines et transformation','Cuivre, cobalt et minerais stratégiques','malachite-kolwezi.jpg'],
+ ['Énergie et ressources hydrauliques','Hydroélectricité et énergies renouvelables','inga.jpg'],
+ ['Agriculture et agro-industrie','Terres arables et transformation','agriculture.jpg'],
+ ['Infrastructures et transports','Corridors, ports et logistique','pont-matadi.jpg'],
+ ['Industrie et transformation locale','Valeur ajoutée sur le territoire','industrie.jpg'],
+ ['Économie numérique','Connectivité et services numériques','numerique.jpg'],
+ ['Environnement et économie verte','Forêts, biodiversité et climat','foret.jpg'],
+ ['Tourisme et économie culturelle','Parcs nationaux et patrimoine','gorille.jpg'],
+ ['Éducation et formation','Universités, formation professionnelle et compétences','baccalaureat-kinshasa.jpg'],
+];
+const img=f=>'photos/'+f;
+const AR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const T='Neuf secteurs ouverts aux investisseurs';
+const X='Pour chaque secteur, une fiche présente les atouts, les réformes en cours, les projets structurants et les documents utiles aux investisseurs.';
+const n2=i=>String(i+1).padStart(2,'0');
+const tile=s=>`<a class="tile" href="#"><img src="${img(s[2])}" alt="" loading="lazy"><span class="tname">${s[0]}</span><span class="tdesc">${s[1]}</span><span class="go">${AR}</span></a>`;
+const cta=`<div class="cta"><div><span class="eyebrow dark">Manifestation d'intérêt</span><strong>Un projet, un secteur, une question ?</strong><p>Signalez votre intérêt : l'équipe vous met en relation avec les institutions compétentes.</p></div><a class="btn" href="#">Manifester son intérêt ${AR}</a></div>`;
+const lab=(l,t,e)=>`<div class="label"><b>${l}</b><span>${t}</span><em>${e}</em></div>`;
+const btn=`<a class="btn" href="#">Tous les secteurs ${AR}</a>`;
+let h='';
+h+=`<section class="variant" id="A"><div class="wrap">${lab('A','Bandeau et grille 3 × 3','Introduction en bande pleine largeur, neuf tuiles égales')}
+<div class="intro-card A-intro"><div><span class="eyebrow">Investir en RDC</span><h2>${T}</h2></div><div class="side"><p>${X}</p>${btn}</div></div>
+<div class="grid3">${S.map(tile).join('')}</div>${cta}</div></section>`;
+h+=`<section class="variant" id="B"><div class="wrap">${lab('B','Colonne et grille 3 × 3','Introduction en colonne haute à gauche, comme la version à huit secteurs')}
+<div class="B"><div class="intro-card B-intro"><span class="eyebrow">Investir en RDC</span><h2>${T}</h2><p>${X}</p>${btn}</div>${S.map(tile).join('')}</div>${cta}</div></section>`;
+h+=`<section class="variant" id="D"><div class="wrap">${lab('D','Accordéon','Neuf bandes ; celle survolée ou touchée s\'ouvre sur la photo et le résumé')}
+<div class="head"><div><span class="eyebrow dark">Investir en RDC</span><h2>${T}</h2></div><p>${X}</p></div>
+<div class="D" id="Dl">${S.map((s,i)=>`<a class="tile${i==0?' on':''}" href="#"><img src="${img(s[2])}" alt="" loading="lazy"><span class="num">${n2(i)}</span><span class="vname">${s[0]}</span><span class="open"><span class="tname">${s[0]}</span><span class="tdesc">${s[1]}</span></span><span class="go">${AR}</span></a>`).join('')}</div>
+<p class="note">Ordinateur : survol. Tablette et téléphone : un premier toucher ouvre la bande, le second mène à la fiche.</p>${cta}</div></section>`;
+h+=`<section class="variant" id="E"><div class="wrap">${lab('E','Liste et grande image','Les neuf secteurs en liste numérotée ; l\'image suit le secteur survolé')}
+<div class="E"><div class="E-left"><span class="eyebrow dark">Investir en RDC</span><h2>${T}</h2><p>${X}</p><div class="E-list" id="El">${S.map((s,i)=>`<a class="${i==0?'on':''}" href="#" data-i="${i}"><span class="n">${n2(i)}</span><img class="thumb" src="${img(s[2])}" alt="" loading="lazy"><span class="txt"><span class="t">${s[0]}</span><span class="d">${s[1]}</span></span><span class="ar">${AR}</span></a>`).join('')}</div></div>
+<div class="E-img">${S.map((s,i)=>`<img class="${i==0?'on':''}" src="${img(s[2])}" alt="">`).join('')}<div class="E-cap"><b id="Et">${S[0][0]}</b><span id="Ed">${S[0][1]}</span></div></div></div>
+<p class="note">Ordinateur : survol. Tablette et téléphone : liste seule, avec une vignette par secteur.</p>${cta}</div></section>`;
+h+=`<footer class="credits"><div class="wrap"><b>Prototype de travail</b> : maquettes soumises à l'équipe, ne constituent pas le site officiel. Textes et secteurs provisoires ; le secteur « Éducation et formation » est une proposition à valider. <br><b>Crédits photos</b> (photos provisoires) : Mines : <a href="https://commons.wikimedia.org/wiki/File:Torbernite_(Musonoi_Mine,_Kolwezi,_Zaire).jpg" target="_blank" rel="noopener">James St. John</a>, CC BY 2.0 · Énergie : <a href="https://commons.wikimedia.org/wiki/File:Barrage_Inga_(4028379271).jpg" target="_blank" rel="noopener">Radio Okapi</a>, CC BY 2.0 · Agriculture : <a href="https://commons.wikimedia.org/wiki/File:A_farmer_in_Kamanyola.jpg" target="_blank" rel="noopener">EdwinAlden.1995</a>, CC BY-SA 4.0 · Infrastructures : <a href="https://commons.wikimedia.org/wiki/File:Pont_Marechal,_Matadi,_Congo.jpg" target="_blank" rel="noopener">3nigma</a>, CC BY-SA 3.0 · Industrie : <a href="https://unsplash.com/photos/white-and-brown-building-interior-z6DJJZ1-1Cg" target="_blank" rel="noopener">Unsplash</a>, Licence Unsplash · Numérique : <a href="https://unsplash.com/photos/purple-and-blue-light-digital-wallpaper-8bghKxNU1j0" target="_blank" rel="noopener">Unsplash</a>, Licence Unsplash · Environnement : <a href="https://commons.wikimedia.org/wiki/File:Rainforest_-_Ituri_(20874628148).jpg" target="_blank" rel="noopener">MONUSCO Photos</a>, CC BY-SA 2.0 · Tourisme : <a href="https://commons.wikimedia.org/wiki/File:Mountain_Gorilla_(Humba_family)_%E2%80%93_Virunga_National_Park_(26).jpg" target="_blank" rel="noopener">Fanny Schertzer</a>, CC BY 3.0 · Éducation : <a href="https://commons.wikimedia.org/wiki/File:Baccalaur%C3%A9at_Congo_Kinshasa_2.jpg" target="_blank" rel="noopener">Nathan onsenge alassan</a>, CC BY 3.0, recadrée.</div></footer>`;
+document.getElementById('root').innerHTML=h;
+
+const tactile=()=>matchMedia('(hover: none), (max-width: 1000px)').matches;
+const D=[...document.querySelectorAll('#Dl .tile')];
+const ouvrir=t=>D.forEach(x=>x.classList.toggle('on',x===t));
+D.forEach(t=>{
+  t.addEventListener('mouseenter',()=>{if(!tactile())ouvrir(t)});
+  t.addEventListener('click',e=>{e.preventDefault();if(!t.classList.contains('on'))ouvrir(t)});
+});
+const E=[...document.querySelectorAll('#El a')], EI=[...document.querySelectorAll('.E-img img')];
+E.forEach(a=>{
+  a.addEventListener('mouseenter',()=>{if(tactile())return;const i=+a.dataset.i;E.forEach(x=>x.classList.toggle('on',x===a));EI.forEach((im,k)=>im.classList.toggle('on',k===i));Et.textContent=S[i][0];Ed.textContent=S[i][1]});
+  a.addEventListener('click',e=>e.preventDefault());
+});
+document.querySelectorAll('.tile:not(#Dl .tile), .btn').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body>
+</html>
